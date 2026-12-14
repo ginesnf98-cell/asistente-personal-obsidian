@@ -1,0 +1,47 @@
+# Copia este fichero a agentes.toml (no se sube a Git) y adáptalo a tu bóveda.
+
+[general]
+agente_por_defecto = "os"
+modelo = "claude-sonnet-5-5"
+carpeta_diario = "40 - Diario"            # cada conversación se apunta en la nota del día
+# Nota de la bóveda con los roles de los agentes, para editarlos desde Obsidian.
+# Formato: una sección "## clave" por agente con el rol en un bloque de código (y "## compartido" opcional).
+nota_agentes = "_Sistema/Agentes.md"
+responder_con_voz = true                  # a una nota de voz se contesta también con audio
+
+# Rutas que se le sugieren al modelo para guardar cosas
+[rutas_guardado]
+captura = "00 - Captura/AAAA-MM-DD HHMM captura.md (create)"
+idea_proyecto = "10 - Proyectos/Ideas/nombre-de-la-idea.md (create)"
+gasto_o_ingreso = "30 - Personal/Finanzas.md (append)"
+
+[[agentes]]
+clave = "os"
+nombre = "OS"
+contexto = ["10 - Proyectos/Proyecto principal.md"]
+mensaje_inicial = "Hola."
+
+[[agentes]]
+clave = "proyecto"
+nombre = "Proyecto"
+contexto = ["10 - Proyectos/Proyecto principal.md"]
+mensaje_inicial = "Dame el estado actual."
+
+[[agentes]]
+clave = "diario"
+nombre = "Diario"
+contexto = ["40 - Diario/*.md"]           # los 3 diarios más recientes
+ultimas = 3
+mensaje_inicial = "Revisemos cómo va la semana."
+
+[[agentes]]
+clave = "finanzas"
+nombre = "Finanzas"
+contexto = ["30 - Personal/Finanzas.md"]
+mensaje_inicial = "¿Cómo voy este mes?"
+
+[[agentes]]
+clave = "captura"
+nombre = "Captura"
+rol = "Eres el archivo. Guarda siempre lo que te den en la ruta de captura y confirma en una línea."
+mensaje_inicial = "Quiero apuntar algo."
