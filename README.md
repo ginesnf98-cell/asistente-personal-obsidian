@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/portada.png" width="100%" alt="Asistente personal con memoria en Obsidian: un chat en el móvil con notas de voz y la nota del diario donde se apunta"></p>
+
 # Asistente personal con memoria en Obsidian
 
 **Un bot de Telegram con varios agentes, cada uno con su papel, que leen y escriben en tu bóveda de Obsidian.** Le escribes o le mandas una nota de voz desde el móvil. Para cada mensaje busca en tus notas lo relevante, siguiendo los enlaces `[[...]]` como en la vista de grafo, responde con Claude, guarda lo importante en la nota que toca, apunta la conversación en tu diario y te avisa de lo que hayas dejado pendiente.
